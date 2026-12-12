@@ -7,11 +7,16 @@ import { registerSchema } from "@/lib/validations";
 
 export async function registerUser(input: unknown) {
   const parsed = registerSchema.safeParse(input);
-  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Check your details and try again." };
+  if (!parsed.success)
+    return {
+      error:
+        parsed.error.issues[0]?.message ?? "Check your details and try again.",
+    };
   try {
     await connectDB();
     const email = parsed.data.email.toLowerCase();
-    if (await User.exists({ email })) return { error: "An account with this email already exists." };
+    if (await User.exists({ email }))
+      return { error: "An account with this email already exists." };
     const password = await bcrypt.hash(parsed.data.password, 12);
     await User.create({ name: parsed.data.name, email, password });
     return { success: true };

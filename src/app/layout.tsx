@@ -10,11 +10,29 @@ import "./globals.css";
 export const dynamic = "force-dynamic";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
-  title: { default: "LostLink — Lost something? Let's reconnect.", template: "%s | LostLink" },
-  description: "A neighbor-powered lost and found community. Report a missing item, help someone find theirs, and reconnect what matters.",
+  title: {
+    default: "LostLink — Lost something? Let's reconnect.",
+    template: "%s | LostLink",
+  },
+  description:
+    "A neighbor-powered lost and found community. Report a missing item, help someone find theirs, and reconnect what matters.",
 };
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   const session = process.env.AUTH_SECRET ? await auth() : null;
-  return <html lang="en" suppressHydrationWarning><body className={inter.className}><AuthSessionProvider session={session}><Providers><Header/><main>{children}</main><Footer/></Providers></AuthSessionProvider></body></html>;
+  return (
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+      <body className={inter.className}>
+        <AuthSessionProvider session={session}>
+          <Providers>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </Providers>
+        </AuthSessionProvider>
+      </body>
+    </html>
+  );
 }
