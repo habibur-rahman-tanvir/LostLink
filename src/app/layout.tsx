@@ -8,7 +8,9 @@ import { Footer } from "@/components/shared/footer";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
+
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
 export const metadata: Metadata = {
   title: {
     default: "LostLink — Lost something? Let's reconnect.",
@@ -22,6 +24,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const session = process.env.AUTH_SECRET ? await auth() : null;
+
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={inter.className}>

@@ -1,13 +1,16 @@
 "use client";
+
 import Link from "next/link";
 import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { Menu, Search, Sparkles, X } from "lucide-react";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+
 export function Header() {
   const { data } = useSession();
   const [open, setOpen] = useState(false);
   const user = data?.user;
+
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -17,6 +20,7 @@ export function Header() {
           </span>
           LostLink
         </Link>
+
         <nav className={`nav-links ${open ? "open" : ""}`}>
           <Link href="/" onClick={() => setOpen(false)}>
             Home
@@ -31,8 +35,10 @@ export function Header() {
             About us
           </Link>
         </nav>
+
         <div className="header-actions">
           <ThemeToggle />
+
           {user ? (
             <>
               <Link
@@ -61,6 +67,7 @@ export function Header() {
               </Link>
             </>
           )}
+
           <button
             className="icon-button mobile-toggle"
             aria-label={open ? "Close navigation" : "Open navigation"}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
+
 export function Footer() {
   return (
     <footer className="footer">
@@ -17,6 +18,7 @@ export function Footer() {
               what matters, together.
             </p>
           </div>
+
           <div className="footer-links">
             <div className="footer-group">
               <strong>Explore</strong>
@@ -24,12 +26,14 @@ export function Footer() {
               <Link href="/how-it-works">How it works</Link>
               <Link href="/about">About us</Link>
             </div>
+
             <div className="footer-group">
               <strong>Community</strong>
               <Link href="/dashboard/listings/create">Report an item</Link>
               <Link href="/register">Create an account</Link>
               <Link href="/login">Sign in</Link>
             </div>
+
             <div className="footer-group">
               <strong>Your space</strong>
               <Link href="/dashboard">Dashboard</Link>
@@ -37,6 +41,7 @@ export function Footer() {
             </div>
           </div>
         </div>
+
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} LostLink. Made for good neighbors.

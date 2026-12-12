@@ -1,6 +1,8 @@
 "use client";
+
 import { SessionProvider } from "next-auth/react";
 import type { Session } from "next-auth";
+
 export function AuthSessionProvider({
   children,
   session,

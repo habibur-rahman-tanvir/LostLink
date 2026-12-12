@@ -35,6 +35,7 @@ const iconMap = [
   PawPrint,
   CircleHelp,
 ];
+
 async function getHomeData() {
   try {
     await connectDB();
@@ -83,6 +84,7 @@ async function getHomeData() {
 
 export default async function HomePage() {
   const data = await getHomeData();
+
   return (
     <>
       <section className="hero">
@@ -165,6 +167,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
       <section className="stats-band">
         <div className="container stats-grid">
           <div className="stat">
@@ -193,6 +196,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
       <section className="section">
         <div className="container">
           <div className="section-head">
@@ -225,6 +229,7 @@ export default async function HomePage() {
           )}
         </div>
       </section>
+
       <section className="section section-soft">
         <div className="container">
           <div className="section-head">
@@ -257,6 +262,7 @@ export default async function HomePage() {
           )}
         </div>
       </section>
+
       <section className="section section-soft">
         <div className="container">
           <div className="section-head">
@@ -311,6 +317,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
       <section className="section">
         <div className="container">
           <div className="section-head">
@@ -342,6 +349,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
       <section className="section" style={{ paddingTop: 8 }}>
         <div className="container">
           <div className="cta-panel">

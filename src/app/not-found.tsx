@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
+
 export default function NotFound() {
   return (
     <div className="container" style={{ padding: "80px 0", minHeight: "55vh" }}>
