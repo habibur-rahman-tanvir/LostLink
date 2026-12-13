@@ -12,46 +12,38 @@ export function ImageGallery({
   const [current, setCurrent] = useState(0);
   return (
     <div>
-      <div className="detail-image">
+      <div className="relative grid h-[430px] place-items-center overflow-hidden rounded-[17px] bg-soft text-muted [&_img]:h-full [&_img]:w-full [&_img]:object-cover max-[720px]:h-[300px]">
         {images[current]?.url ? (
           <Image
             src={images[current].url}
             alt={title}
             fill
             sizes="(max-width: 720px) 100vw, 55vw"
-            style={{ objectFit: "cover" }}
+            className="object-cover"
           />
         ) : (
           <ImageIcon size={48} strokeWidth={1.2} />
         )}
       </div>
       {images.length > 1 && (
-        <div style={{ display: "flex", gap: 8, marginTop: 9 }}>
+        <div className="mt-[9px] flex gap-2">
           {images.map((image, index) => (
             <button
               key={image.publicId}
               onClick={() => setCurrent(index)}
               aria-label={`Show image ${index + 1}`}
-              style={{
-                width: 65,
-                height: 55,
-                borderRadius: 8,
-                overflow: "hidden",
-                border:
-                  index === current
-                    ? "2px solid var(--accent)"
-                    : "1px solid var(--line)",
-                position: "relative",
-                padding: 0,
-                cursor: "pointer",
-              }}
+              className={`relative h-[55px] w-[65px] cursor-pointer overflow-hidden rounded-lg p-0 ${
+                index === current
+                  ? "border-2 border-accent"
+                  : "border border-line"
+              }`}
             >
               <Image
                 src={image.url}
                 alt={`${title} ${index + 1}`}
                 fill
                 sizes="65px"
-                style={{ objectFit: "cover" }}
+                className="object-cover"
               />
             </button>
           ))}

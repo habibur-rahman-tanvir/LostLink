@@ -8,19 +8,19 @@ export default async function CreateListingPage() {
   await requireUser();
   return (
     <>
-      <div style={{ marginBottom: 19 }}>
-        <Link href="/dashboard/listings" className="form-note">
+      <div className="mb-[19px]">
+        <Link href="/dashboard/listings" className="text-[11px] leading-[1.6] text-muted">
           <ArrowLeft
             size={13}
-            style={{ verticalAlign: "-2px", marginRight: 5 }}
+            className="mr-[5px] align-[-2px]"
           />
           Back to listings
         </Link>
       </div>
-      <div className="dash-heading">
+      <div className="mb-[26px] flex items-center justify-between gap-[15px] [&_h1]:m-0 [&_h1]:text-[27px] [&_h1]:font-bold [&_h1]:tracking-[-0.05em] [&_p]:mt-[7px] [&_p]:mb-0 [&_p]:text-xs [&_p]:text-muted max-[720px]:flex-col max-[720px]:items-start">
         <div>
-          <span className="eyebrow">Help it find its way</span>
-          <h1 style={{ marginTop: 8 }}>Post a listing</h1>
+          <span className="inline-flex items-center gap-[9px] text-[11px] font-[750] uppercase tracking-[0.14em] text-accent">Help it find its way</span>
+          <h1 className="!mt-2">Post a listing</h1>
           <p>A few helpful details can make all the difference.</p>
         </div>
       </div>

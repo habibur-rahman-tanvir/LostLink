@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/auth-helpers";
 import { connectDB } from "@/lib/db";
 import Inquiry from "@/models/Inquiry";
 import { InquiryActions } from "@/components/dashboard/inquiry-actions";
+import { badgeBaseClass, categoryBadgeClass, typeBadgeClass } from "@/lib/ui-classes";
 export const metadata: Metadata = { title: "Your inquiries" };
 type SP = Promise<Record<string, string | string[] | undefined>>;
 export default async function InquiriesPage({
@@ -29,42 +30,25 @@ export default async function InquiriesPage({
     .lean();
   return (
     <>
-      <div className="dash-heading">
+      <div className="mb-[26px] flex items-center justify-between gap-[15px] [&_h1]:m-0 [&_h1]:text-[27px] [&_h1]:font-bold [&_h1]:tracking-[-0.05em] [&_p]:mt-[7px] [&_p]:mb-0 [&_p]:text-xs [&_p]:text-muted max-[720px]:flex-col max-[720px]:items-start">
         <div>
-          <span className="eyebrow">Your conversations</span>
-          <h1 style={{ marginTop: 8 }}>Inquiries</h1>
+          <span className="inline-flex items-center gap-[9px] text-[11px] font-[750] uppercase tracking-[0.14em] text-accent">Your conversations</span>
+          <h1 className="!mt-2">Inquiries</h1>
           <p>
             Talk through possible matches, while keeping your details private.
           </p>
         </div>
       </div>
-      <div
-        style={{
-          display: "flex",
-          gap: 7,
-          borderBottom: "1px solid var(--line)",
-          marginBottom: 18,
-        }}
-      >
+      <div className="mb-[18px] flex gap-[7px] border-b border-line">
         <Link
-          className="button button-small"
+          className={`inline-flex min-h-9 cursor-pointer items-center justify-center gap-[9px] rounded-[9px] border px-3 text-xs font-[650] transition-[transform,background,border-color] duration-[180ms] hover:-translate-y-px ${tab === "received" ? "border-mint bg-mint text-accent" : "border-transparent bg-transparent text-muted"}`}
           href="?tab=received"
-          style={{
-            background: tab === "received" ? "var(--mint)" : "transparent",
-            borderColor: tab === "received" ? "var(--mint)" : "transparent",
-            color: tab === "received" ? "var(--accent)" : "var(--muted)",
-          }}
         >
           Received
         </Link>
         <Link
-          className="button button-small"
+          className={`inline-flex min-h-9 cursor-pointer items-center justify-center gap-[9px] rounded-[9px] border px-3 text-xs font-[650] transition-[transform,background,border-color] duration-[180ms] hover:-translate-y-px ${tab === "sent" ? "border-mint bg-mint text-accent" : "border-transparent bg-transparent text-muted"}`}
           href="?tab=sent"
-          style={{
-            background: tab === "sent" ? "var(--mint)" : "transparent",
-            borderColor: tab === "sent" ? "var(--mint)" : "transparent",
-            color: tab === "sent" ? "var(--accent)" : "var(--muted)",
-          }}
         >
           Sent
         </Link>
@@ -80,8 +64,8 @@ export default async function InquiriesPage({
             ? inquiry.senderId
             : inquiry.receiverId) as unknown as { name: string };
           return (
-            <article key={String(inquiry._id)} className="inquiry-card">
-              <div className="inquiry-top">
+            <article key={String(inquiry._id)} className="my-[10px] rounded-xl border border-line bg-surface p-[15px] [&_p]:my-[11px] [&_p]:text-xs [&_p]:leading-[1.65] [&_p]:text-muted">
+              <div className="flex items-start justify-between gap-3 [&_strong]:text-xs [&_small]:mt-1 [&_small]:block [&_small]:text-[10px] [&_small]:text-muted max-[720px]:flex-col">
                 <div>
                   <strong>{item?.title ?? "Listing unavailable"}</strong>
                   <small>
@@ -94,12 +78,18 @@ export default async function InquiriesPage({
                     })}
                   </small>
                 </div>
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  <span className={`type-badge type-${item?.type ?? "lost"}`}>
+                <div className="flex flex-wrap gap-[6px]">
+                  <span className={typeBadgeClass(item?.type ?? "lost")}>
                     {item?.type ?? "item"}
                   </span>
                   <span
-                    className={`status-badge ${inquiry.status === "closed" ? "status-resolved" : inquiry.status === "pending" ? "status-active" : "category-badge"}`}
+                    className={
+                      inquiry.status === "closed"
+                        ? badgeBaseClass + " bg-[#e8ebea] text-[#65716b]"
+                        : inquiry.status === "pending"
+                          ? badgeBaseClass + " bg-[#e1f0e5] text-[#326c4b]"
+                          : categoryBadgeClass
+                    }
                   >
                     {inquiry.status}
                   </span>
@@ -107,7 +97,7 @@ export default async function InquiriesPage({
               </div>
               <p>{inquiry.message}</p>
               <Link
-                className="form-note"
+                className="text-[11px] leading-[1.6] text-muted"
                 href={`/items/${String((inquiry.itemId as { _id?: unknown })?._id ?? "")}`}
               >
                 View listing
@@ -122,7 +112,7 @@ export default async function InquiriesPage({
           );
         })
       ) : (
-        <div className="empty-state">
+        <div className="rounded-[15px] border border-dashed border-line bg-surface px-6 py-[52px] text-center text-muted [&_h3]:mt-[14px] [&_h3]:mb-[7px] [&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:text-ink [&_p]:mx-auto [&_p]:mb-[18px] [&_p]:max-w-[360px] [&_p]:text-xs [&_p]:leading-[1.6]">
           <MessageCircle size={24} />
           <h3>No {tab} inquiries yet</h3>
           <p>
@@ -131,7 +121,7 @@ export default async function InquiriesPage({
               : "When you contact a listing owner, your conversation will appear here."}
           </p>
           {tab === "sent" && (
-            <Link href="/items" className="button button-primary">
+            <Link href="/items" className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-[9px] rounded-[9px] border border-line px-[17px] text-[13px] font-[650] transition-[transform,background,border-color] duration-[180ms] hover:-translate-y-px border-[#286b5d] bg-[#286b5d] text-white hover:bg-[#1e544a]">
               Browse listings
             </Link>
           )}

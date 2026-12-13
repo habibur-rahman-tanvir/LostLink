@@ -10,6 +10,7 @@ import { ItemCard, type ItemView } from "@/components/items/item-card";
 import { ImageGallery } from "@/components/items/image-gallery";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 import { getCurrentUser } from "@/lib/auth-helpers";
+import { statusBadgeClass, typeBadgeClass } from "@/lib/ui-classes";
 
 type Params = Promise<{ id: string }>;
 type Detail = Omit<ItemView, "_id"> & {
@@ -124,42 +125,35 @@ export default async function ItemDetailPage({ params }: { params: Params }) {
   const isOwner = current?.id === owner.id;
 
   return (
-    <div className="container">
-      <div style={{ paddingTop: 25 }}>
-        <Link href="/items" className="form-note">
+    <div className="mx-auto w-[min(1160px,calc(100%_-_48px))] max-[720px]:w-[min(calc(100%_-_34px),_560px)]">
+      <div className="pt-[25px]">
+        <Link href="/items" className="text-[11px] leading-[1.6] text-muted">
           <ArrowLeft
             size={13}
-            style={{ verticalAlign: "-2px", marginRight: 5 }}
+            className="mr-[5px] align-[-2px]"
           />
           Back to listings
         </Link>
       </div>
-      <section className="detail-layout">
+      <section className="grid grid-cols-[1fr_0.85fr] gap-[37px] pt-[38px] pb-[60px] max-[720px]:grid-cols-1 max-[720px]:gap-5 max-[720px]:py-[22px] max-[720px]:pb-[38px]">
         <div>
           <ImageGallery images={item.images} title={item.title} />
-          <div className="dashboard-panel" style={{ marginTop: 17 }}>
-            <h3 style={{ fontSize: 14, marginTop: 0 }}>About this listing</h3>
-            <p
-              style={{
-                fontSize: 13,
-                lineHeight: 1.8,
-                color: "var(--muted)",
-                whiteSpace: "pre-wrap",
-              }}
-            >
+          <div className="mt-[17px] rounded-[13px] border border-line bg-surface p-[19px] max-[720px]:p-[15px]">
+            <h3 className="mt-0 mb-3 text-sm font-normal">About this listing</h3>
+            <p className="whitespace-pre-wrap text-[13px] leading-[1.8] text-muted">
               {item.description}
             </p>
           </div>
         </div>
-        <div className="detail-content">
-          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <span className={`type-badge type-${item.type}`}>{item.type}</span>
-            <span className={`status-badge status-${item.status}`}>
+        <div className="[&_h1]:mt-[15px] [&_h1]:mb-[13px] [&_h1]:text-[36px] [&_h1]:font-bold [&_h1]:leading-[1.07] [&_h1]:tracking-[-0.055em] [&_p]:my-[1em] [&_p]:text-[13px] [&_p]:leading-[1.8] [&_p]:text-muted max-[720px]:[&_h1]:text-[31px]">
+          <div className="flex items-center gap-2">
+            <span className={typeBadgeClass(item.type)}>{item.type}</span>
+            <span className={statusBadgeClass(item.status)}>
               {item.status}
             </span>
           </div>
           <h1>{item.title}</h1>
-          <div className="detail-meta">
+          <div className="mt-[17px] mb-[21px] flex flex-wrap gap-[15px] text-[11px] text-muted">
             <span>
               <MapPin size={14} />
               {item.location.area}, {item.location.city}
@@ -173,18 +167,17 @@ export default async function ItemDetailPage({ params }: { params: Params }) {
               Posted {format(new Date(item.createdAt), "MMM d, yyyy")}
             </span>
           </div>
-          <span className="category-badge">{item.category}</span>
-          <div className="detail-box">
+          <span className="inline-flex items-center rounded-full bg-soft px-[9px] py-[6px] text-[10px] font-[750] tracking-normal text-muted">{item.category}</span>
+          <div className="mt-5 rounded-[13px] border border-line bg-surface p-[17px] [&_h3]:mb-3 [&_h3]:text-[13px] [&_h3]:font-bold">
             <h3>Posted by</h3>
-            <div className="table-item">
-              <span className="thumb">
+            <div className="flex min-w-0 items-center gap-[11px] [&_strong]:block [&_strong]:overflow-hidden [&_strong]:text-ellipsis [&_strong]:whitespace-nowrap [&_strong]:text-xs [&_small]:mt-1 [&_small]:block [&_small]:text-[10px] [&_small]:text-muted">
+              <span className="grid size-[42px] shrink-0 place-items-center overflow-hidden rounded-[9px] bg-soft text-accent [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
                 {owner.avatar ? (
                   <Image
                     src={owner.avatar}
                     alt=""
                     width={42}
                     height={42}
-                    style={{ objectFit: "cover" }}
                   />
                 ) : (
                   owner.name.slice(0, 1).toUpperCase()
@@ -195,26 +188,18 @@ export default async function ItemDetailPage({ params }: { params: Params }) {
                 <small>Community member</small>
               </div>
             </div>
-            <p
-              style={{
-                display: "flex",
-                gap: 6,
-                alignItems: "center",
-                fontSize: 10,
-                marginBottom: 0,
-              }}
-            >
+            <p className="!mb-0 flex items-center gap-[6px] !text-[10px]">
               <ShieldCheck size={14} color="var(--accent)" />
               Your contact details stay private.
             </p>
           </div>
           {item.status === "active" && (
-            <div className="detail-box">
+            <div className="mt-5 rounded-[13px] border border-line bg-surface p-[17px] [&_h3]:mb-3 [&_h3]:text-[13px] [&_h3]:font-bold">
               <h3>Think this could be yours?</h3>
               {isOwner ? (
-                <Link
+              <Link
                   href={`/dashboard/listings/${id}/edit`}
-                  className="button button-primary"
+                  className="mt-[9px] inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-[9px] rounded-[9px] border border-line px-[17px] text-[13px] font-[650] transition-[transform,background,border-color] duration-[180ms] hover:-translate-y-px border-[#286b5d] bg-[#286b5d] text-white hover:bg-[#1e544a]"
                 >
                   Manage your listing
                 </Link>
@@ -224,9 +209,9 @@ export default async function ItemDetailPage({ params }: { params: Params }) {
             </div>
           )}
           {item.status === "resolved" && (
-            <div className="detail-box">
+            <div className="mt-5 rounded-[13px] border border-line bg-surface p-[17px] [&_h3]:mb-3 [&_h3]:text-[13px] [&_h3]:font-bold">
               <h3>This item has found its way home.</h3>
-              <p style={{ fontSize: 11, color: "var(--muted)" }}>
+              <p className="!text-[11px] text-muted">
                 This listing is marked resolved and is no longer accepting
                 inquiries.
               </p>
@@ -235,18 +220,18 @@ export default async function ItemDetailPage({ params }: { params: Params }) {
         </div>
       </section>
       {potential.length > 0 && (
-        <section className="section" style={{ paddingTop: 8 }}>
-          <div className="section-head">
+        <section className="pt-2 pb-[86px] max-[720px]:pb-[58px]">
+          <div className="mb-[29px] flex items-end justify-between gap-5 max-[720px]:flex-col max-[720px]:items-start ">
             <div>
-              <span className="eyebrow">Worth a closer look</span>
-              <h2 className="section-title">Potential matches</h2>
-              <p className="section-desc">
+              <span className="inline-flex items-center gap-[9px] text-[11px] font-[750] uppercase tracking-[0.14em] text-accent">Worth a closer look</span>
+              <h2 className="mt-[11px] text-[clamp(29px,3.3vw,39px)] leading-[1.1] font-[650] tracking-[-0.05em]">Potential matches</h2>
+              <p className="mt-[10px] mb-[1em] max-w-[480px] text-[13px] leading-[1.65] text-muted">
                 These active {oppositeType} listings share a category or
                 location. They’re suggestions, not confirmed matches.
               </p>
             </div>
           </div>
-          <div className="item-grid">
+          <div className="grid grid-cols-3 gap-[19px] max-[720px]:grid-cols-1">
             {potential.map((match) => (
               <ItemCard key={match._id} item={match} />
             ))}

@@ -21,10 +21,10 @@ export function InquiryActions({
   }
   if (status === "closed") return null;
   return (
-    <div style={{ display: "flex", gap: 7, marginTop: 10 }}>
+    <div className="mt-[10px] flex gap-[7px]">
       {status === "pending" && (
         <button
-          className="button button-secondary button-small"
+          className="inline-flex cursor-pointer items-center justify-center gap-[9px] rounded-[9px] border border-line px-3 text-xs font-[650] transition-[transform,background,border-color] duration-[180ms] hover:-translate-y-px bg-surface text-ink min-h-9 px-3 text-xs"
           onClick={() => update("read")}
         >
           <CheckCheck size={13} />
@@ -32,7 +32,7 @@ export function InquiryActions({
         </button>
       )}
       <button
-        className="button button-quiet button-small"
+        className="inline-flex cursor-pointer items-center justify-center gap-[9px] rounded-[9px] border border-line px-3 text-xs font-[650] transition-[transform,background,border-color] duration-[180ms] hover:-translate-y-px border-transparent bg-transparent text-muted min-h-9 px-3 text-xs"
         onClick={() => update("closed")}
       >
         <X size={13} />

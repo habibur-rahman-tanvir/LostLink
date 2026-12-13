@@ -29,23 +29,23 @@ export function ListingActions({
     }
   }
   return (
-    <div className="table-actions">
+    <div className="flex flex-wrap items-center gap-[6px] max-[720px]:justify-end">
       <Link
-        className="icon-button"
+        className="inline-grid size-[39px] cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink"
         aria-label="View listing"
         href={`/items/${id}`}
       >
         <Eye size={14} />
       </Link>
       <Link
-        className="icon-button"
+        className="inline-grid size-[39px] cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink"
         aria-label="Edit listing"
         href={`/dashboard/listings/${id}/edit`}
       >
         <Pencil size={14} />
       </Link>
       <button
-        className="icon-button"
+        className="inline-grid size-[39px] cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink"
         aria-label={
           status === "active" ? "Mark resolved" : "Reactivate listing"
         }

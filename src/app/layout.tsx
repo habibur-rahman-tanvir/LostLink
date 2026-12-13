@@ -26,8 +26,13 @@ export default async function RootLayout({
   const session = process.env.AUTH_SECRET ? await auth() : null;
 
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
-      <body className={inter.className}>
+    <html
+      lang="en"
+      className="scroll-smooth"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+    >
+      <body className={`${inter.className} min-h-screen bg-bg text-ink`}>
         <AuthSessionProvider session={session}>
           <Providers>
             <Header />

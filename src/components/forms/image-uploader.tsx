@@ -96,46 +96,24 @@ export function ImageUploader({
   }
   return (
     <div>
-      <div
-        style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 10 }}
-      >
+      <div className="mb-[10px] flex flex-wrap gap-[10px]">
         {value.map((image, index) => (
           <div
             key={image.publicId}
-            style={{
-              position: "relative",
-              width: 83,
-              height: 75,
-              borderRadius: 9,
-              overflow: "hidden",
-              border: "1px solid var(--line)",
-            }}
+            className="relative h-[75px] w-[83px] overflow-hidden rounded-[9px] border border-line"
           >
             <Image
               src={image.url}
               alt={`Uploaded image ${index + 1}`}
               fill
               sizes="83px"
-              style={{ objectFit: "cover" }}
+              className="object-cover"
             />
             <button
               type="button"
               aria-label="Remove image"
               onClick={() => onChange(value.filter((_, i) => i !== index))}
-              style={{
-                position: "absolute",
-                top: 4,
-                right: 4,
-                width: 24,
-                height: 24,
-                border: 0,
-                borderRadius: 6,
-                color: "white",
-                background: "#172c2ccc",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
+              className="absolute top-1 right-1 grid size-6 cursor-pointer place-items-center rounded-md border-0 bg-[#172c2ccc] text-white"
             >
               <Trash2 size={13} />
             </button>
@@ -144,23 +122,16 @@ export function ImageUploader({
         {value.length < maxImages && (
           <button
             type="button"
-            className="button button-secondary"
+            className="flex h-[75px] w-[83px] cursor-pointer flex-col items-center justify-center gap-[5px] rounded-[9px] border border-line bg-surface p-0 text-ink transition-[transform,background,border-color] duration-[180ms] hover:-translate-y-px"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            style={{
-              width: 83,
-              height: 75,
-              padding: 0,
-              flexDirection: "column",
-              gap: 5,
-            }}
           >
             {busy ? (
               <LoaderCircle size={19} className="animate-spin" />
             ) : (
               <ImagePlus size={19} />
             )}
-            <span style={{ fontSize: 9 }}>
+            <span className="text-[9px]">
               {busy ? `${progress}%` : "Add image"}
             </span>
           </button>
@@ -177,29 +148,19 @@ export function ImageUploader({
         }}
       />
       {busy && (
-        <div
-          style={{
-            height: 4,
-            background: "var(--line)",
-            borderRadius: 5,
-            overflow: "hidden",
-            marginBottom: 7,
-          }}
-        >
+        <div className="mb-[7px] h-1 overflow-hidden rounded-[5px] bg-line">
           <div
+            className="h-full bg-accent transition-[width] duration-200"
             style={{
-              height: "100%",
               width: `${progress}%`,
-              background: "var(--accent)",
-              transition: "width .2s",
             }}
           />
         </div>
       )}
-      <p className="form-note">
+      <p className="text-[11px] leading-[1.6] text-muted">
         <UploadCloud
           size={12}
-          style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }}
+          className="mr-1 inline align-[-2px]"
         />
         Up to {maxImages} images, 5 MB each. JPG, PNG, WebP, AVIF.
       </p>
