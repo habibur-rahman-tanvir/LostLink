@@ -7,9 +7,12 @@ import { connectDB } from "@/lib/db";
 import Item from "@/models/Item";
 import Inquiry from "@/models/Inquiry";
 import { statusBadgeClass } from "@/lib/ui-classes";
+
 export default async function DashboardPage() {
   const user = await requireUser();
+
   await connectDB();
+
   const [total, active, resolved, received, recentItems, recentInquiries] =
     await Promise.all([
       Item.countDocuments({ userId: user.id }),
@@ -24,11 +27,14 @@ export default async function DashboardPage() {
         .populate("senderId", "name")
         .lean(),
     ]);
+
   return (
     <>
       <div className="mb-[26px] flex items-center justify-between gap-[15px] [&_h1]:m-0 [&_h1]:text-[27px] [&_h1]:font-bold [&_h1]:tracking-[-0.05em] [&_p]:mt-[7px] [&_p]:mb-0 [&_p]:text-xs [&_p]:text-muted max-[720px]:flex-col max-[720px]:items-start">
         <div>
-          <span className="inline-flex items-center gap-[9px] text-[11px] font-[750] uppercase tracking-[0.14em] text-accent">Your LostLink space</span>
+          <span className="inline-flex items-center gap-[9px] text-[11px] font-[750] uppercase tracking-[0.14em] text-accent">
+            Your LostLink space
+          </span>
           <h1 className="!mt-2">
             Welcome back, {user.name?.split(" ")[0] ?? "neighbor"}.
           </h1>
@@ -63,14 +69,20 @@ export default async function DashboardPage() {
       <section className="mt-[23px] rounded-[13px] border border-line bg-surface p-[19px] [&_h2]:m-0 [&_h2]:text-[15px] [&_h2]:font-bold max-[720px]:p-[15px]">
         <div className="mb-[17px] flex items-center justify-between gap-3">
           <h2>Your recent listings</h2>
-          <Link href="/dashboard/listings" className="text-[11px] leading-[1.6] text-muted">
+          <Link
+            href="/dashboard/listings"
+            className="text-[11px] leading-[1.6] text-muted"
+          >
             View all <ArrowRight size={13} className="align-[-2px]" />
           </Link>
         </div>
         {recentItems.length ? (
           <div className="grid">
             {recentItems.map((item) => (
-              <div className="flex items-center justify-between gap-[14px] border-t border-line py-[13px] first:border-t-0 max-[720px]:items-start" key={String(item._id)}>
+              <div
+                className="flex items-center justify-between gap-[14px] border-t border-line py-[13px] first:border-t-0 max-[720px]:items-start"
+                key={String(item._id)}
+              >
                 <div className="flex min-w-0 items-center gap-[11px] [&_strong]:block [&_strong]:overflow-hidden [&_strong]:text-ellipsis [&_strong]:whitespace-nowrap [&_strong]:text-xs [&_small]:mt-1 [&_small]:block [&_small]:text-[10px] [&_small]:text-muted">
                   <span className="grid size-[42px] shrink-0 place-items-center overflow-hidden rounded-[9px] bg-soft text-accent [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
                     {item.images[0]?.url ? (
@@ -115,9 +127,11 @@ export default async function DashboardPage() {
       <section className="mt-[23px] rounded-[13px] border border-line bg-surface p-[19px] [&_h2]:m-0 [&_h2]:text-[15px] [&_h2]:font-bold max-[720px]:p-[15px]">
         <div className="mb-[17px] flex items-center justify-between gap-3">
           <h2>Recent inquiries</h2>
-          <Link href="/dashboard/inquiries" className="text-[11px] leading-[1.6] text-muted">
-            Open inbox{" "}
-            <ArrowRight size={13} className="align-[-2px]" />
+          <Link
+            href="/dashboard/inquiries"
+            className="text-[11px] leading-[1.6] text-muted"
+          >
+            Open inbox <ArrowRight size={13} className="align-[-2px]" />
           </Link>
         </div>
         {recentInquiries.length ? (
@@ -125,7 +139,10 @@ export default async function DashboardPage() {
             const item = inquiry.itemId as unknown as { title: string };
             const sender = inquiry.senderId as unknown as { name: string };
             return (
-              <div className="my-[10px] rounded-xl border border-line bg-surface p-[15px] [&_p]:my-[11px] [&_p]:text-xs [&_p]:leading-[1.65] [&_p]:text-muted" key={String(inquiry._id)}>
+              <div
+                className="my-[10px] rounded-xl border border-line bg-surface p-[15px] [&_p]:my-[11px] [&_p]:text-xs [&_p]:leading-[1.65] [&_p]:text-muted"
+                key={String(inquiry._id)}
+              >
                 <div className="flex items-start justify-between gap-3 [&_strong]:text-xs [&_small]:mt-1 [&_small]:block [&_small]:text-[10px] [&_small]:text-muted max-[720px]:flex-col">
                   <div>
                     <strong>
@@ -138,9 +155,7 @@ export default async function DashboardPage() {
                       })}
                     </small>
                   </div>
-                  <span
-                    className={statusBadgeClass(inquiry.status)}
-                  >
+                  <span className={statusBadgeClass(inquiry.status)}>
                     {inquiry.status}
                   </span>
                 </div>
