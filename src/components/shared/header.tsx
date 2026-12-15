@@ -78,7 +78,7 @@ export function Header() {
           )}
 
           <button
-            className="inline-grid size-9.75 cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink max-[720px]:inline-grid"
+            className="hidden size-9.75 cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink max-[720px]:inline-grid"
             aria-label={open ? "Close navigation" : "Open navigation"}
             onClick={() => setOpen(!open)}
           >
