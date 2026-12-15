@@ -1,10 +1,12 @@
 "use client";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Eye, Pencil, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { setItemStatus } from "@/actions/item.actions";
 import { DeleteListingButton } from "@/components/dashboard/delete-listing-button";
+
 export function ListingActions({
   id,
   status,
@@ -13,6 +15,7 @@ export function ListingActions({
   status: "active" | "resolved";
 }) {
   const router = useRouter();
+
   async function toggle() {
     const result = await setItemStatus(
       id,
@@ -28,24 +31,27 @@ export function ListingActions({
       router.refresh();
     }
   }
+
   return (
-    <div className="flex flex-wrap items-center gap-[6px] max-[720px]:justify-end">
+    <div className="flex flex-wrap items-center gap-1.5 max-[720px]:justify-end">
       <Link
-        className="inline-grid size-[39px] cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink"
+        className="inline-grid size-9.75 cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink"
         aria-label="View listing"
         href={`/items/${id}`}
       >
         <Eye size={14} />
       </Link>
+
       <Link
-        className="inline-grid size-[39px] cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink"
+        className="inline-grid size-9.75 cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink"
         aria-label="Edit listing"
         href={`/dashboard/listings/${id}/edit`}
       >
         <Pencil size={14} />
       </Link>
+
       <button
-        className="inline-grid size-[39px] cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink"
+        className="inline-grid size-9.75 cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink"
         aria-label={
           status === "active" ? "Mark resolved" : "Reactivate listing"
         }
@@ -53,6 +59,7 @@ export function ListingActions({
       >
         {status === "active" ? <Check size={14} /> : <RotateCcw size={14} />}
       </button>
+
       <DeleteListingButton id={id} />
     </div>
   );

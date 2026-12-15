@@ -7,6 +7,7 @@ const ImageSchema = new Schema(
   },
   { _id: false },
 );
+
 const ItemSchema = new Schema(
   {
     title: {
@@ -68,6 +69,7 @@ const ItemSchema = new Schema(
   },
   { timestamps: true },
 );
+
 ItemSchema.index({ createdAt: -1 });
 ItemSchema.index({ type: 1, category: 1, status: 1, "location.city": 1 });
 ItemSchema.index({
@@ -80,7 +82,9 @@ ItemSchema.index({
 export type ItemDocument = InferSchemaType<typeof ItemSchema> & {
   _id: mongoose.Types.ObjectId;
 };
+
 const Item =
   (mongoose.models.Item as Model<ItemDocument> | undefined) ||
   mongoose.model<ItemDocument>("Item", ItemSchema);
+
 export default Item;

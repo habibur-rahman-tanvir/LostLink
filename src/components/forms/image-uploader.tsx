@@ -1,4 +1,5 @@
 "use client";
+
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ImagePlus, LoaderCircle, Trash2, UploadCloud } from "lucide-react";
@@ -20,6 +21,7 @@ export function ImageUploader({
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
+
   async function upload(file: File) {
     if (!allowedTypes.includes(file.type)) {
       toast.error("Choose a JPG, PNG, WebP, or AVIF image.");
@@ -94,13 +96,14 @@ export function ImageUploader({
       if (inputRef.current) inputRef.current.value = "";
     }
   }
+
   return (
     <div>
-      <div className="mb-[10px] flex flex-wrap gap-[10px]">
+      <div className="mb-2.5 flex flex-wrap gap-2.5">
         {value.map((image, index) => (
           <div
             key={image.publicId}
-            className="relative h-[75px] w-[83px] overflow-hidden rounded-[9px] border border-line"
+            className="relative h-18.75 w-20.75 overflow-hidden rounded-[9px] border border-line"
           >
             <Image
               src={image.url}
@@ -119,10 +122,11 @@ export function ImageUploader({
             </button>
           </div>
         ))}
+
         {value.length < maxImages && (
           <button
             type="button"
-            className="flex h-[75px] w-[83px] cursor-pointer flex-col items-center justify-center gap-[5px] rounded-[9px] border border-line bg-surface p-0 text-ink transition-[transform,background,border-color] duration-[180ms] hover:-translate-y-px"
+            className="flex h-18.75 w-20.75 cursor-pointer flex-col items-center justify-center gap-1.25 rounded-[9px] border border-line bg-surface p-0 text-ink transition-[transform,background,border-color] duration-180 hover:-translate-y-px"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
           >
@@ -137,6 +141,7 @@ export function ImageUploader({
           </button>
         )}
       </div>
+
       <input
         ref={inputRef}
         type="file"
@@ -147,8 +152,9 @@ export function ImageUploader({
           if (file) void upload(file);
         }}
       />
+
       {busy && (
-        <div className="mb-[7px] h-1 overflow-hidden rounded-[5px] bg-line">
+        <div className="mb-1.75 h-1 overflow-hidden rounded-[5px] bg-line">
           <div
             className="h-full bg-accent transition-[width] duration-200"
             style={{
@@ -157,11 +163,9 @@ export function ImageUploader({
           />
         </div>
       )}
+
       <p className="text-[11px] leading-[1.6] text-muted">
-        <UploadCloud
-          size={12}
-          className="mr-1 inline align-[-2px]"
-        />
+        <UploadCloud size={12} className="mr-1 inline align-[-2px]" />
         Up to {maxImages} images, 5 MB each. JPG, PNG, WebP, AVIF.
       </p>
     </div>

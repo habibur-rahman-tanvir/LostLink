@@ -9,6 +9,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   secret: process.env.AUTH_SECRET,
   session: { strategy: "jwt", maxAge: 60 * 60 * 24 * 30 },
   pages: { signIn: "/login" },
+
   providers: [
     Credentials({
       credentials: {
@@ -36,6 +37,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       },
     }),
   ],
+
   callbacks: {
     jwt({ token, user }) {
       if (user) token.id = user.id;

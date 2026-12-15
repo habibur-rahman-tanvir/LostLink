@@ -22,12 +22,15 @@ const UserSchema = new Schema(
   },
   { timestamps: true },
 );
+
 UserSchema.index({ email: 1 }, { unique: true });
 
 export type UserDocument = InferSchemaType<typeof UserSchema> & {
   _id: mongoose.Types.ObjectId;
 };
+
 const User =
   (mongoose.models.User as Model<UserDocument> | undefined) ||
   mongoose.model<UserDocument>("User", UserSchema);
+
 export default User;

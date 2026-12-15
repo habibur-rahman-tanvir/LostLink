@@ -5,6 +5,7 @@ const imageSchema = z.object({
   url: z.string().url().max(2048),
   publicId: z.string().min(1).max(200),
 });
+
 export const itemSchema = z.object({
   title: z.string().trim().min(3, "Use at least 3 characters.").max(100),
   description: z
@@ -24,6 +25,7 @@ export const itemSchema = z.object({
     .max(new Date(), "Date cannot be in the future."),
   images: z.array(imageSchema).max(MAX_IMAGES),
 });
+
 export const registerSchema = z
   .object({
     name: z.string().trim().min(2).max(80),
@@ -39,18 +41,22 @@ export const registerSchema = z
     message: "Passwords do not match.",
     path: ["confirmPassword"],
   });
+
 export const loginSchema = z.object({
   email: z.string().trim().email(),
   password: z.string().min(1),
 });
+
 export const inquirySchema = z.object({
   itemId: z.string().regex(/^[a-f\d]{24}$/i),
   message: z.string().trim().min(10).max(1500),
 });
+
 export const profileSchema = z.object({
   name: z.string().trim().min(2).max(80),
   avatar: z.string().url().max(2048).or(z.literal("")),
 });
+
 export const passwordSchema = z
   .object({
     currentPassword: z.string().min(1),

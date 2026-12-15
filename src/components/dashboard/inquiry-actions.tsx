@@ -1,8 +1,10 @@
 "use client";
+
 import { useRouter } from "next/navigation";
 import { CheckCheck, X } from "lucide-react";
 import { toast } from "sonner";
 import { updateInquiryStatus } from "@/actions/inquiry.actions";
+
 export function InquiryActions({
   id,
   status,
@@ -11,6 +13,7 @@ export function InquiryActions({
   status: "pending" | "read" | "closed";
 }) {
   const router = useRouter();
+
   async function update(next: "read" | "closed") {
     const result = await updateInquiryStatus(id, next);
     if (result.error) toast.error(result.error);
@@ -19,20 +22,23 @@ export function InquiryActions({
       router.refresh();
     }
   }
+
   if (status === "closed") return null;
+
   return (
-    <div className="mt-[10px] flex gap-[7px]">
+    <div className="mt-2.5 flex gap-1.75">
       {status === "pending" && (
         <button
-          className="inline-flex cursor-pointer items-center justify-center gap-[9px] rounded-[9px] border border-line px-3 text-xs font-[650] transition-[transform,background,border-color] duration-[180ms] hover:-translate-y-px bg-surface text-ink min-h-9 px-3 text-xs"
+          className="inline-flex cursor-pointer items-center justify-center gap-2.25 rounded-[9px] border border-line px-3 text-xs font-[650] transition-[transform,background,border-color] duration-180 hover:-translate-y-px bg-surface text-ink min-h-9"
           onClick={() => update("read")}
         >
           <CheckCheck size={13} />
           Mark read
         </button>
       )}
+
       <button
-        className="inline-flex cursor-pointer items-center justify-center gap-[9px] rounded-[9px] border border-line px-3 text-xs font-[650] transition-[transform,background,border-color] duration-[180ms] hover:-translate-y-px border-transparent bg-transparent text-muted min-h-9 px-3 text-xs"
+        className="inline-flex cursor-pointer items-center justify-center gap-2.25 rounded-[9px] border border-line px-3 text-xs font-[650] transition-[transform,background,border-color] duration-180 hover:-translate-y-px bg-transparent text-muted min-h-9"
         onClick={() => update("closed")}
       >
         <X size={13} />

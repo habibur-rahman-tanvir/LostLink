@@ -4,6 +4,7 @@ declare module "next-auth" {
     user: { id: string } & DefaultSession["user"];
   }
 }
+
 import type { DefaultSession } from "next-auth";
 declare module "next-auth/jwt" {
   interface JWT {

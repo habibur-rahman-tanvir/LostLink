@@ -36,13 +36,16 @@ const InquirySchema = new Schema(
   },
   { timestamps: true },
 );
+
 InquirySchema.index({ receiverId: 1, createdAt: -1 });
 InquirySchema.index({ senderId: 1, createdAt: -1 });
 
 export type InquiryDocument = InferSchemaType<typeof InquirySchema> & {
   _id: mongoose.Types.ObjectId;
 };
+
 const Inquiry =
   (mongoose.models.Inquiry as Model<InquiryDocument> | undefined) ||
   mongoose.model<InquiryDocument>("Inquiry", InquirySchema);
+
 export default Inquiry;

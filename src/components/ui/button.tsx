@@ -5,6 +5,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary" | "quiet";
   size?: "default" | "small";
 };
+
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(
     { className = "", variant = "primary", size = "default", ...props },
